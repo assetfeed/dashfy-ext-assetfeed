@@ -85,6 +85,34 @@ describe('Noise', () => {
     expect(screen.getByText('Chatter')).toBeTruthy()
   })
 
+  it('shows the data source line with the default title', () => {
+    mockSubscription({ data: result })
+
+    render(<Noise class="crypto" symbol="BTC" />)
+
+    expect(screen.getByText('Noise')).toBeTruthy()
+    expect(screen.getByTestId('noise-source').textContent).toBe('Data: AssetFeed')
+  })
+
+  it('keeps the data source line with a custom title', () => {
+    mockSubscription({ data: result })
+
+    render(<Noise class="crypto" symbol="BTC" title="Chatter" />)
+
+    expect(screen.getByText('Chatter')).toBeTruthy()
+    expect(screen.getByTestId('noise-source').textContent).toBe('Data: AssetFeed')
+  })
+
+  it('keeps the data source line when there is no baseline', () => {
+    mockSubscription({
+      data: { ...result, status: 'no-baseline', baseline: null, baselineDays: 0, ratio: null },
+    })
+
+    render(<Noise class="crypto" symbol="BTC" title="Chatter" />)
+
+    expect(screen.getByText('Data: AssetFeed')).toBeTruthy()
+  })
+
   it('renders a result without a baseline', () => {
     mockSubscription({
       data: {

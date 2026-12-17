@@ -115,6 +115,9 @@ export const Noise = ({
                 {formatCount(noise.value)} mentions on {noise.date}
                 {noise.baseline === null ? '' : `, usually ${formatCount(noise.baseline)} a day`}
               </div>
+              <div className="text-muted-foreground text-xs" data-testid="noise-source">
+                Data: AssetFeed
+              </div>
             </div>
           )}
         </WidgetErrorBoundary>
